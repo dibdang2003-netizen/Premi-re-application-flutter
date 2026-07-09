@@ -9,38 +9,47 @@ class PageProfil extends StatelessWidget {
       endDrawer: Drawer(
         child: ListView(
           children: [
-            const DrawerHeader(
-              decoration: BoxDecoration(
-                color: Color.fromARGB(255, 21, 6, 155),
-              ),
-              child: Text(
-                'Menu',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 20,
+
+            SizedBox(
+              height: 80,
+              child: DrawerHeader(
+                decoration: const BoxDecoration(
+                  color: Colors.green,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Image.asset("assets/images/image-isept.webp"),
+                    const Text(
+                      'Menu',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 20,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
-           
             ListTile(
-              title: const Text(
-                'Accueil',
-                style: TextStyle(color: Colors.blue),
-              ),
+
+              tileColor: Colors.amber,
+              title: const Text('Accueil', style: TextStyle(color: Colors.blue)),
               trailing: const Icon(Icons.chevron_right),
               onTap: () {
-                Navigator.pushNamed(context, "/accueil");
+                Navigator.pushNamed(context, '/accueil');
               },
             ),
+            // Divider(color: Colors.white),
+            SizedBox(height:20),
+
             ListTile(
-              title: const Text(
-                'Paramètres',
-                style: TextStyle(color: Colors.blue),
-              ),
+              tileColor: Colors.amber,
+              title: const Text('Paramètres', style: TextStyle(color: Colors.blue)),
               trailing: const Icon(Icons.chevron_right),
               onTap: () {
-                Navigator.pushNamed(context, "/parametres");
+                Navigator.pushNamed(context, '/parametres');
               },
             ),
           ],
@@ -53,7 +62,7 @@ class PageProfil extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text('Page Profil'),
+            Text('Bienvenue sur la page de profil', style: TextStyle(fontSize: 18)),
           ],
         ),
       ),
